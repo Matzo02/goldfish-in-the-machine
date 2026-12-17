@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "path": "cover.webp",
+      "kind": "ui",
+      "source": {
+        "kind": "code",
+        "author": "ishwaq",
+        "license": "CC0-1.0",
+        "tool": "ga pack"
+      }
+    }
+  ]
+}

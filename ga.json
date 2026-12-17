@@ -1,0 +1,97 @@
+{
+  "id": "ai-under-the-hood",
+  "title": "Goldfish in the Machine",
+  "version": "0.2.0",
+  "tagline": "You write the app. The AI is a goldfish.",
+  "genre": "turn-based puzzle, 10 levels",
+  "entry": "game/index.html",
+  "minutes": 25,
+  "domain": "How apps built on large language models work: stateless calls, token cost, the context window, documents (RAG), system instructions, tools and agent loops, summaries, prompt caching and prompt injection",
+  "knowledgeGoal": "Build each API request: include exactly the chat, documents, instructions and tool results the answer needs, keep it lean and cache-friendly, and keep untrusted text out",
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "look": {
+    "dimension": "2d",
+    "style": "paper-cut",
+    "stylisation": "warm paper and dark ink outlines with flat colours and hard offset shadows: a cream phone chat app beside a warm-dark code editor showing the JSON request, and a procedurally drawn teal goldfish bowl that reacts to each reply",
+    "palette": [
+      "#f1e7d0",
+      "#2a1f1a",
+      "#e2522b",
+      "#eeb21e",
+      "#1f7a70",
+      "#7d58b8",
+      "#2a221e"
+    ],
+    "camera": "fixed front view of a phone, an editor and a fish bowl",
+    "conceit": "the AI model is a goldfish that forgets everything after every message; you are the app that decides what it gets to see"
+  },
+  "audio": {
+    "mode": "on-start",
+    "line": "code"
+  },
+  "ux": {
+    "consequences": "reaction"
+  },
+  "world": {
+    "layout": "non-spatial"
+  },
+  "life": {
+    "cast": "solo"
+  },
+  "notext": {
+    "textDriven": true
+  },
+  "i18n": {
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "default": "en",
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "play": {
+    "mode": "open",
+    "steps": [
+      {
+        "click": "[data-ga-ui=\"start\"]",
+        "expect": "Just say hi first: send the new message as it is."
+      },
+      {
+        "click": "#send",
+        "expect": "🧾 Call #1: read 1k tokens · paid 1¢"
+      },
+      {
+        "click": "#send",
+        "expect": "It won't remember Maya. Tap this line so her name goes into the request."
+      },
+      {
+        "click": "[data-card=\"mem-0\"]",
+        "expect": "Now send it: the model sees the old chat again."
+      },
+      {
+        "click": "#send",
+        "expect": "🧾 Call #3: read 3k tokens · paid 3¢"
+      }
+    ]
+  },
+  "onboarding": {
+    "firstAction": "send"
+  },
+  "cover": "game/assets/cover.webp",
+  "license": {
+    "code": "MIT",
+    "file": "LICENSE"
+  },
+  "original": true
+}

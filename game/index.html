@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-ga-turn="round">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="title"></title>
+<link rel="stylesheet" href="style.css">
+<script src="ga-kernel.js"></script>
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1 data-ga-copy="title" data-i18n="title"></h1>
+      <p id="goal" data-ga-goal data-ga-hud="critical"></p>
+    </div>
+    <div class="meters">
+      <div id="m-stars" class="meter stars" data-ga-hud="status"><span class="st" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span> <b id="par-v"></b></div>
+      <div id="m-round" class="meter" data-ga-hud="status"><span data-ga-meter-label data-i18n="hud.message"></span> <b id="round-v">1/4</b><span id="round-dots" class="dots" aria-hidden="true"></span></div>
+      <div id="m-trust" class="meter" data-ga-meter="trust" data-ga-min="0" data-ga-max="3" data-ga-threshold="0" data-ga-fail="below" data-ga-level="ok">
+        <span data-ga-meter-label data-i18n="hud.trust"></span> <b id="trust-v"></b> <em data-ga-warning hidden data-i18n="hud.lastChance"></em>
+      </div>
+      <div id="m-coins" class="meter" data-ga-meter="budget" data-ga-min="0" data-ga-max="300" data-ga-threshold="0" data-ga-fail="below" data-ga-level="ok">
+        <span data-ga-meter-label data-i18n="hud.budget"></span> <b id="coins-v"></b> <button class="info" type="button" data-tip="cost" data-i18n-label="info.cost">i</button> <em data-ga-warning hidden data-i18n="hud.almostOut"></em>
+      </div>
+      <a id="lang" class="hudbtn" data-ga-locale-switch href="?lang=zh-CN" data-i18n="lang.switch" data-i18n-label="lang.label"></a>
+      <button id="mute" class="hudbtn" type="button" data-ga-audio="mute" aria-pressed="false" data-i18n-label="ui.soundOn">🔊</button>
+      <button id="pause" class="hudbtn" type="button" data-i18n-label="ui.pause">⏸</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="phone">
+      <div class="phone-top"><span class="clock">9:41</span><span class="island"></span><span class="sig">●●● 🔋</span></div>
+      <div class="phone-app"><span class="app-logo">✈️</span><div><b>TripPal</b><small id="who"></small></div></div>
+      <div id="chat" aria-live="polite"></div>
+    </div>
+
+    <div id="right">
+      <div id="model-card" data-ga-world-surface>
+        <canvas id="bowl" data-ga-world data-i18n-label="ui.bowl"></canvas>
+        <div class="model-text">
+          <b>goldfish-1 <span class="dim" data-i18n="ui.theModel"></span> <span id="verdict" aria-hidden="true"></span></b>
+          <span id="mood"></span>
+          <span id="concept" class="concept"></span>
+          <div id="receipt" hidden><span class="r1"></span><span class="r2"></span><span class="r3"></span></div>
+        </div>
+      </div>
+
+      <div id="editor">
+        <div class="titlebar"><i></i><i></i><i></i><span>request.json</span><span class="endpoint">POST /v1/messages</span>
+          <button class="info" type="button" data-tip="request" data-i18n-label="info.request">i</button></div>
+        <div class="ctx"><span><span data-i18n="ui.ctx"></span> <button class="info" type="button" data-tip="full" data-i18n-label="info.full">i</button></span>
+          <div class="bar"><i id="ctx-fill"></i></div><b id="used-v"></b></div>
+        <div id="code">
+          <div class="key"><span class="p">{</span></div>
+          <div class="key ind"><span class="k">"system"</span><span class="p">: [</span> <span class="cm" data-i18n="code.sysComment"></span>
+            <button class="info" type="button" data-tip="system" data-i18n-label="info.system">i</button></div>
+          <div id="g-sys" class="lines"></div>
+          <div class="key ind"><span class="p">],</span></div>
+          <div id="g-tools" class="key ind tools" hidden></div>
+          <div class="key ind"><span class="k">"messages"</span><span class="p">: [</span> <span class="cm" data-i18n="code.msgComment"></span>
+            <button class="info" type="button" data-tip="messages" data-i18n-label="info.messages">i</button>
+            <button id="summarize" type="button" hidden></button></div>
+          <div id="g-chat" class="lines"></div>
+          <div id="newmsg" class="line locked"></div>
+          <div id="g-tool" class="lines"></div>
+          <div class="key ind"><span class="p">]</span></div>
+          <div class="key"><span class="p">}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bar">
+    <p id="status" data-ga-feedback role="status"></p>
+    <button id="send" type="button" data-ga-action="send" aria-describedby="send-preview">
+      <span class="big" data-i18n="ui.send"></span>
+      <span id="send-preview" data-ga-preview><span data-i18n="ui.costs"></span> <span id="send-delta" data-ga-delta="budget" data-ga-value="-10"></span></span>
+    </button>
+  </footer>
+</main>
+
+<div id="fly" aria-hidden="true">{ }</div>
+<div id="tip" role="dialog" aria-live="polite" hidden><b></b><p></p><button type="button" data-i18n="ui.gotIt"></button></div>
+
+<div id="end" hidden>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <p class="lvl" id="end-level"></p>
+    <h2 id="end-title"></h2>
+    <p id="end-cause" data-ga-cause hidden></p>
+    <p id="end-why"></p>
+    <div id="end-stars" class="stars-row" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+    <ul id="end-goals" class="goals"><li data-i18n="star.1"></li><li data-i18n="star.2"></li><li id="end-goal3"></li></ul>
+    <div class="tiles"><div><b id="end-spent"></b><span data-i18n="end.tile.spent"></span></div><div><b id="end-par"></b><span data-i18n="end.tile.par"></span></div><div><b id="end-calls"></b><span data-i18n="end.tile.calls"></span></div></div>
+    <div class="real"><b data-i18n="end.realHead"></b><p id="end-real"></p></div>
+    <div class="endbtns">
+      <button id="next" type="button" data-i18n="end.next"></button>
+      <button id="again" type="button" data-ga-ui="restart"></button>
+      <button id="end-reset" type="button" hidden data-i18n="end.map"></button>
+    </div>
+    <div class="history" data-ga-history-container hidden></div>
+  </div>
+</div>
+
+<dialog data-ga-run-ready class="ga-panel" open>
+  <h2 data-i18n="ready.title"></h2>
+  <p class="lede" data-i18n="ready.lede"></p>
+  <p id="map-total" class="total"></p>
+  <div id="map" class="toggles" role="group" data-i18n-label="ready.choose"></div>
+  <div id="pick">
+    <p class="lvl" id="pick-level"></p>
+    <h3 id="pick-title"></h3>
+    <p data-ga-goal id="pick-goal"></p>
+    <p class="new" id="pick-new"></p>
+    <p class="par" id="pick-par"></p>
+  </div>
+  <p id="rules"></p>
+  <button type="button" data-ga-ui="start" data-i18n="ready.start"></button>
+</dialog>
+<dialog id="menu" class="ga-panel" open hidden>
+  <h2 data-i18n="menu.paused"></h2>
+  <button type="button" data-ga-ui="resume" data-i18n="menu.resume"></button>
+  <button type="button" data-ga-ui="reset" data-i18n="menu.restart"></button>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="rules.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

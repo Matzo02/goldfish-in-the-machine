@@ -1,0 +1,17 @@
+{
+  "colors": {
+    "fill": [
+      "#e2522b",
+      "#c4401c"
+    ],
+    "rim": "#2a1f1a",
+    "stroke": "#fffaf0",
+    "shade": "#2a1f1a",
+    "scrim": "#f1e7d0"
+  },
+  "registrySource": {
+    "kind": "code",
+    "author": "ishwaq",
+    "license": "CC0-1.0"
+  }
+}

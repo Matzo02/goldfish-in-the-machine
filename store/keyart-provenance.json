@@ -1,0 +1,28 @@
+{
+  "images": [
+    {
+      "tool": "code",
+      "method": "HTML canvas 2D, drawn procedurally (no image generation, no third-party assets), rendered with headless Chromium",
+      "file": "store/keyart-16x9.png",
+      "pixel_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "sha256": "3df06fbce2287246bada05b7b8dc12625e20bc660ddc3802627a4251bf443eef",
+      "author": "ishwaq",
+      "license": "CC0-1.0"
+    },
+    {
+      "tool": "code",
+      "method": "HTML canvas 2D, drawn procedurally (no image generation, no third-party assets), rendered with headless Chromium",
+      "file": "store/keyart-3x4.png",
+      "pixel_size": {
+        "width": 1200,
+        "height": 1600
+      },
+      "sha256": "e6f06d8ecef1afb508466e47571a735cdaa76d9c7ad6b0c95650f5c902ed77b2",
+      "author": "ishwaq",
+      "license": "CC0-1.0"
+    }
+  ]
+}

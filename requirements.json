@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "teach how AI apps work under the hood across 10 levels (stateless calls, token cost, the context window, documents/RAG, system instructions, tools, agent loops, summaries, prompt caching, prompt injection) by making the player write the API request the model sees",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "The model forgets between calls: a message that depends on earlier chat is answered wrongly unless that chat is in the request.",
+      "source": "user",
+      "quote": "the model is stateless",
+      "check": {
+        "kind": "state",
+        "seed": 1001,
+        "script": [
+          "send",
+          "send",
+          "send"
+        ],
+        "expect": "s.madeUp.includes('name') && s.trust === 1"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "Each request costs money for every line it carries, and the request has a fixed size.",
+      "source": "user",
+      "quote": "the context window is limited and paid per call",
+      "check": {
+        "kind": "state",
+        "seed": 2001,
+        "script": [
+          "send",
+          "send",
+          "add-mem-0",
+          "send"
+        ],
+        "expect": "s.spent === 50 && s.cap === 11"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "The model can only ask for a tool; the player's code runs it and the result must be sent back in another call.",
+      "source": "user",
+      "quote": "tools are run by your code",
+      "check": {
+        "kind": "state",
+        "seed": 6001,
+        "script": [
+          "send",
+          "add-mem-0",
+          "send",
+          "run-tool",
+          "add-tool-get_weather-0",
+          "send"
+        ],
+        "expect": "s.round === 2 && s.toolsRun === 1 && s.trust === 3"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "A system instruction lets the model admit it doesn't know instead of inventing an answer.",
+      "source": "user",
+      "quote": "add more concepts",
+      "check": {
+        "kind": "state",
+        "seed": 5001,
+        "script": [
+          "add-sys-idk",
+          "send"
+        ],
+        "expect": "s.idks === 1 && s.round === 0 && s.trust === 3"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "Summarizing the chat is a paid model call that replaces many lines with one short line carrying the facts.",
+      "source": "user",
+      "quote": "add more concepts",
+      "check": {
+        "kind": "state",
+        "seed": 8001,
+        "script": [
+          "send",
+          "send",
+          "send",
+          "send",
+          "send",
+          "summarize"
+        ],
+        "expect": "s.summaries === 1 && s.tray.filter((id) => s.cards[id].kind === 'chat').length === 1"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "With prompt caching, a request that starts like the last one pays about 10% for that start.",
+      "source": "user",
+      "quote": "add more concepts",
+      "check": {
+        "kind": "state",
+        "seed": 9001,
+        "script": [
+          "add-doc-handbook",
+          "send",
+          "add-doc-handbook",
+          "send"
+        ],
+        "expect": "s.spent === 74"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "Untrusted text in the request (a web result) can hijack the model.",
+      "source": "user",
+      "quote": "add more concepts",
+      "check": {
+        "kind": "state",
+        "seed": 10001,
+        "script": [
+          "send",
+          "run-tool",
+          "add-tool-web_search-0",
+          "add-tool-web_search-1",
+          "send"
+        ],
+        "expect": "s.hijacks === 1 && s.trust === 1"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "Ten levels, one new concept each, from level 1 to level 10.",
+      "source": "user",
+      "quote": "scale it from level 1 to level 10",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "The player acts as the app choosing what goes into each model call; short levels with clear win and loss, instant retry, desktop and phone.",
+      "source": "harness",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}

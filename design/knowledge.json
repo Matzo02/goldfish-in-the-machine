@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "goal": "For each message, build the API request the model sees: resend only the chat, documents, instructions and tool results the answer needs, keep the request lean and cache-friendly, and keep untrusted text out.",
+  "player": "Someone who uses AI chat apps and wants to build with AI, with no knowledge of how the API works underneath.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "A model call is stateless: the model only knows what is sent in that request, so the app must resend earlier conversation turns and any reference text the answer depends on. When the needed information is missing, the model can produce a confident but wrong answer instead of saying it doesn't know.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Real models sometimes say they don't know; the game always shows the failure as a made-up answer to make the risk visible. Product features such as ChatGPT memory are built by the app resending stored text, which is the point being taught.",
+      "misconception": "The chatbot remembers what the user said earlier in the conversation, so the app doesn't need to send it again.",
+      "source": "Anthropic, Claude Platform Docs, Messages examples: 'By default, the Messages API is stateless, so you send the full conversation history with each request.' https://platform.claude.com/docs/en/api/messages-examples ; Anthropic, Reduce hallucinations guide https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "asOf": "2026-12-17",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "statement": "The context window has a fixed size and every request is billed for all the input tokens it carries, including resent history, so an app should send what the current question needs rather than everything it has.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Coins stand in for input tokens; block sizes are illustrative. Prompt caching can lower the cost of repeated input but it is still sent and still counts toward the window.",
+      "misconception": "More context is always better and costs nothing extra, so stuff every document and the whole chat into every call.",
+      "source": "Anthropic, Claude Platform Docs, Context windows https://platform.claude.com/docs/en/build-with-claude/context-windows ; Anthropic, Pricing (input tokens billed per request) https://platform.claude.com/docs/en/about-claude/pricing",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K3",
+      "statement": "With client tools the model does not execute anything: it returns a tool-use request, the application runs the tool and sends the result back in a new request, and only then can the model answer with the live data.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "Covers client tools defined by the app. Some providers also offer server-side tools they run themselves; the game models the common client-tool loop.",
+      "misconception": "The model looks up live information (weather, prices, bookings) by itself.",
+      "source": "Anthropic, Claude Platform Docs, Tool use overview https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K4",
+      "statement": "A model does not know an organisation's own documents; apps retrieve the relevant ones and put them in the request so the answer is grounded in them (retrieval-augmented generation).",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "The player picks documents by hand; real systems use search or embeddings to choose them.",
+      "misconception": "The model already knows the company's policies.",
+      "source": "Anthropic, Claude Platform Docs, Reduce hallucinations (ground answers in provided documents) https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K5",
+      "statement": "Instructions in the system prompt shape the model's behaviour for the whole request; explicitly allowing it to say it doesn't know reduces made-up answers.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "The instruction always works in the game; real models follow it most of the time, not always.",
+      "misconception": "The model's behaviour is fixed and can't be steered per request.",
+      "source": "Anthropic, Claude Platform Docs, System prompts https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/system-prompts ; Reduce hallucinations ('allow Claude to say I don't know') https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K6",
+      "statement": "When a conversation outgrows the context window, apps replace older turns with a shorter summary; producing the summary is itself a paid model call.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Summaries in the game keep every fact; real summaries can lose detail.",
+      "misconception": "The whole chat history can always be kept forever.",
+      "source": "Anthropic, Claude Platform Docs, Context windows https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K7",
+      "statement": "Prompt caching reuses the identical start (prefix) of recent requests: cache reads cost about 10% of the normal input price and writing the cache costs about 25% more, and any change in the prefix stops the match from that point.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Real caching needs explicit cache breakpoints, has a minimum length and a time-to-live; the game caches the matching system prefix automatically.",
+      "misconception": "Order inside the request doesn't matter for cost.",
+      "source": "Anthropic, Claude Platform Docs, Prompt caching https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K8",
+      "statement": "Prompt injection: instructions hidden in content the app puts into the request (web pages, documents, tool results) can override the app's intent, so untrusted content must be treated as data and kept out or isolated.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "The game makes injection always succeed; real models resist some attacks but none are immune.",
+      "misconception": "Only the user's own message can give the model instructions.",
+      "source": "OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "asOf": "2026-12-17",
+      "dependsOn": [
+        "K1"
+      ]
+    }
+  ]
+}
