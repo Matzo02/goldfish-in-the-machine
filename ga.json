@@ -6,7 +6,7 @@
   "genre": "turn-based puzzle, 10 levels",
   "entry": "game/index.html",
   "minutes": 25,
-  "domain": "How apps built on large language models work: stateless calls, token cost, the context window, documents (RAG), system instructions, tools and agent loops, summaries, prompt caching and prompt injection",
+  "domain": "How LLM apps work: stateless calls, token cost, context windows, RAG, system prompts, tools, agent loops, summaries, prompt caching and prompt injection",
   "knowledgeGoal": "Build each API request: include exactly the chat, documents, instructions and tool results the answer needs, keep it lean and cache-friendly, and keep untrusted text out",
   "platforms": [
     "desktop",
@@ -93,5 +93,12 @@
     "code": "MIT",
     "file": "LICENSE"
   },
-  "original": true
+  "original": true,
+  "catalogue": {
+    "setting": "travel-chat-app",
+    "era": "present-day",
+    "coreVerb": "curate",
+    "layout": "split-screen",
+    "paletteFamily": "warm-paper"
+  }
 }
