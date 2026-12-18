@@ -2,6 +2,8 @@
 
 A browser puzzle game about how AI chat apps actually work.
 
+**[▶ Play it in your browser](https://ai-under-the-hood.gameanything.cc/game/index.html)** · desktop or phone · English and 中文 · also on [GameHub](https://agx.cool/#/gamehub)
+
 The AI model is a goldfish: it forgets everything after every message. You play the app behind a travel chat, and for each message you build the real API request the model sees. Leave out the old chat and it invents a name. Put in too much and you pay for every token, on every call. Pass it a web page with hidden instructions and it follows them.
 
 ![Level 1: the request leaves out the old chat, the model makes up a name, then the right line goes back in](media/level-1-no-memory.gif)
@@ -55,7 +57,7 @@ Then open http://localhost:8000. Add `?lang=zh-CN` for Chinese. It works on desk
 
 ## Made with
 
-Built with [Game-Anything](https://github.com/HKUDS/Game-Anything) (HKUDS), a toolkit for turning a topic into a playable learning game. Submitted to its GameHub catalogue in [HKUDS/Game-Anything#74](https://github.com/HKUDS/Game-Anything/pull/74).
+Built with [Game-Anything](https://github.com/HKUDS/Game-Anything) (HKUDS), a toolkit for turning a topic into a playable learning game. Listed in its GameHub catalogue via [HKUDS/Game-Anything#74](https://github.com/HKUDS/Game-Anything/pull/74).
 
 ## Licence
 
